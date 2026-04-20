@@ -1,0 +1,208 @@
+<template>
+    <div class="login-wrapper">
+        <!-- 背景装饰 -->
+        <div class="bg-light light-1"></div>
+        <div class="bg-light light-2"></div>
+
+        <div class="login-card">
+        <div class="login-header">
+            <h2>博客系统</h2>
+        </div>
+
+        <el-form ref="formRef" :model="form" :rules="rules" class="login-form">
+            <el-form-item prop="username">
+            <el-input
+                v-model="form.username"
+                placeholder="请输入账号"
+                prefix-icon="User"
+                clearable
+            />
+            </el-form-item>
+
+            <el-form-item prop="password">
+            <el-input
+                v-model="form.password"
+                placeholder="请输入密码"
+                prefix-icon="Lock"
+                show-password
+            />
+            </el-form-item>
+
+            <div class="login-option">
+            <!-- <el-checkbox v-model="form.remember">记住我</el-checkbox> -->
+            <a class="forget" @click.prevent>忘记密码</a >
+            </div>
+
+            <el-button
+            type="primary"
+            class="login-btn"
+            :loading="loading"
+            @click="submitForm"
+            >
+            登录
+            </el-button>
+        </el-form>
+        </div>
+    </div>
+</template>
+
+
+<script setup lang="ts">
+import { reactive, ref } from 'vue'
+import { ElMessage } from 'element-plus'
+import { User, Lock } from '@element-plus/icons-vue'
+
+import {login} from '../api/user'
+
+import {useRouter,useRoute} from 'vue-router'
+const router = useRouter();
+const route = useRoute();
+
+const formRef = ref(null)
+const loading = ref(false)
+
+const form = reactive({
+  username: '张三',
+  password: '123456',
+  // remember: false
+})
+
+const rules = {
+  username: [{ required: true, message: '请输入账号', trigger: 'blur' }],
+  password: [{ required: true, message: '请输入密码', trigger: 'blur' }]
+}
+
+// //登录 访问后台
+// const submitForm = () => {
+//   router.push('/home');
+// };
+// //登录 访问后台
+const submitForm = async (formEl: any) => {
+    const valid = await formRef.value?.validate();
+    if (!valid) return
+
+    loading.value = true;
+    
+    //登录请求
+    const res = await login(form);  //单个登录信息
+    console.log(res,'登陆数据');
+    setTimeout(() => {
+        ElMessage.success('登录成功')
+        loading.value = false
+        router.push('/home')
+    }, 1200)
+    
+};
+</script>
+
+
+<style scoped>
+.login-wrapper {
+  width: 100vw;
+  height: 100vh;
+  background: #0f172a;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+
+/* 动态光效 */
+.bg-light {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: 0.15;
+  animation: float 12s infinite ease-in-out;
+}
+.light-1 {
+  width: 360px;
+  height: 360px;
+  background: #4f46e5;
+  top: 10%;
+  left: 20%;
+}
+.light-2 {
+  width: 400px;
+  height: 400px;
+  background: #0ea5e9;
+  bottom: 10%;
+  right: 20%;
+  animation-delay: -4s;
+}
+@keyframes float {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33% { transform: translate(20px, -30px) scale(1.05); }
+  66% { transform: translate(-20px, 20px) scale(0.95); }
+}
+
+/* 玻璃卡片核心 */
+.login-card {
+  width: 100%;
+  max-width: 440px;
+  padding: 48px 40px;
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 20px;
+  box-shadow: 0 8px 40px rgba(0, 0, 0, 0.3);
+  z-index: 10;
+}
+
+.login-header {
+  text-align: center;
+  margin-bottom: 36px;
+}
+.login-header h2 {
+  font-size: 26px;
+  font-weight: 600;
+  color: #fff;
+  margin-bottom: 6px;
+}
+.login-header p {
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.login-form {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.login-option {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.7);
+}
+.forget {
+  color: #3b82f6;
+  cursor: pointer;
+}
+
+.login-btn {
+  height: 48px;
+  font-size: 16px;
+  font-weight: 500;
+  background: linear-gradient(90deg, #3b82f6, #4f46e5);
+  border: none;
+}
+
+/* 输入框深色玻璃样式 */
+:deep(.el-input__wrapper) {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: none;
+}
+:deep(.el-input__inner) {
+  color: #fff;
+}
+:deep(.el-input__inner::placeholder) {
+  color: rgba(255, 255, 255, 0.4);
+}
+:deep(.el-checkbox__label) {
+  color: rgba(255, 255, 255, 0.7);
+}
+</style>
