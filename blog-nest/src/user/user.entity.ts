@@ -11,6 +11,9 @@ export class User {
     @Column({ comment: '加密后的密码' })
     password: string;
 
+    @Column({ comment: '邮箱' })
+    email: string;
+
     @Column({ nullable: true, comment: '用户昵称' })
     nickname?: string;
 

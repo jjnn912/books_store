@@ -18,7 +18,7 @@ export class UserController {
 
     @Post()
     create(@Body() dto:CreateUserDto) {
-        return this.userService.create(dto.username, dto.password);
+        return this.userService.create(dto.username, dto.password, dto.email);
     }
 
     @Delete(':id')
@@ -27,7 +27,7 @@ export class UserController {
     }
 
     @Post('register')
-    async register(@Body() body: { username: string; password: string }) {
-        return this.userService.create(body.username, body.password);
+    async register(@Body() body: { username: string; password: string; email: string }) {
+        return this.userService.create(body.username, body.password,body.email);
     }
 }

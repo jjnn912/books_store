@@ -6,4 +6,7 @@ export class CreateUserDto {
 
     @IsString()
     password: string;
+
+    @IsString()
+    email: string;
 }

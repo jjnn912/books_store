@@ -26,13 +26,16 @@ export class UserService {
     return this.userRepository.find();
   }
 
-  async create(username: string, password: string) {
+  async create(username: string, password: string,email:string): Promise<User> {
+    console.log("-----",'注册进入');
+    
     // 密码加密
     const saltRounds = 10
     const hashedPassword = await bcrypt.hash(password, saltRounds);
     const user = await this.userRepository.save({
       username,
       password: hashedPassword,
+      email
     });
     return user;
   }
@@ -40,6 +43,11 @@ export class UserService {
   async validatePassword(plainPassword: string, hashedPassword: string): Promise<boolean> {
     // return bcrypt.compare(plainPassword, hashedPassword);
     return plainPassword === hashedPassword;
+  }
+  //校验验证码
+  async validateEmail(plainEmail: string, hashedEmail: string): Promise<boolean> {
+    // return bcrypt.compare(plainPassword, hashedPassword);
+    return plainEmail === hashedEmail;
   }
 
   // 4. 新增用户（注册用，自动加密密码）

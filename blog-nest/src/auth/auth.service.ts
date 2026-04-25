@@ -9,8 +9,9 @@ export class AuthService {
     private jwtService: JwtService,
   ) {}
 
-  async login(username: string, password: string) {
-    
+  //登录
+  async login(username: string, password: string, email: string) {
+    console.log("+++++++",'denglu进入');
     // 用新的方法查询用户
     const user = await this.userService.findOneByUsername(username);
     if (!user) {
@@ -18,9 +19,12 @@ export class AuthService {
     }
 
     // 校验密码
-    console.log(user.password,'+++++++++');
     const isPasswordValid = await this.userService.validatePassword(password, user.password);
-    console.log(isPasswordValid,'-----------');
+    if (!isPasswordValid) {
+      throw new UnauthorizedException('密码错误');
+    }
+    // 校验验证码
+    const isEmailValid = await this.userService.validateEmail(email, user.email);
     if (!isPasswordValid) {
       throw new UnauthorizedException('密码错误');
     }
@@ -29,5 +33,11 @@ export class AuthService {
     return {
       access_token: this.jwtService.sign(payload),
     };
+  }
+
+  //注册
+  async register(username: string, password: string, email: string) {
+    console.log("+++++++",'注册进入');
+    return this.userService.create(username, password, email);
   }
 }
