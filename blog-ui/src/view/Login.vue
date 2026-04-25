@@ -27,10 +27,36 @@
                 show-password
             />
             </el-form-item>
+            <el-form-item prop="email">
+              <el-input
+                  v-model="form.email"
+                  placeholder="请输入邮箱"
+                  prefix-icon="Message"
+                  clearable
+              />
+            </el-form-item>
+            <!-- 验证码 -->
+            <el-form-item prop="code">
+              <div class="code-item">
+                <el-input
+                  v-model="form.code"
+                  placeholder="请输入邮箱验证码"
+                  class="code-input"
+                />
+                <el-button
+                  @click="sendCode"
+                  :disabled="codeDisabled"
+                  class="code-btn"
+                >
+                  {{ codeText }}
+                </el-button>
+              </div>
+            </el-form-item>
 
             <div class="login-option">
             <!-- <el-checkbox v-model="form.remember">记住我</el-checkbox> -->
-            <a class="forget" @click.prevent>忘记密码</a >
+            <span class="forget" @click="forget">忘记密码</span >
+            <span class="register" @click="register">注册</span >
             </div>
 
             <el-button
@@ -62,37 +88,81 @@ const formRef = ref(null)
 const loading = ref(false)
 
 const form = reactive({
-  username: '张三',
+  username: '李四',
   password: '123456',
+  email: '',
+  code: '',
   // remember: false
 })
 
 const rules = {
   username: [{ required: true, message: '请输入账号', trigger: 'blur' }],
-  password: [{ required: true, message: '请输入密码', trigger: 'blur' }]
+  password: [{ required: true, message: '请输入密码', trigger: 'blur' }],
+  email: [
+    { required: true, message: '请输入邮箱', trigger: 'blur' },
+    { type: 'email', message: '邮箱格式不正确', trigger: 'blur' }
+  ],
+  code: [{ required: true, message: '请输入验证码', trigger: 'blur' }],
 }
 
-// //登录 访问后台
-// const submitForm = () => {
-//   router.push('/home');
-// };
-// //登录 访问后台
-const submitForm = async (formEl: any) => {
-    const valid = await formRef.value?.validate();
-    if (!valid) return
 
-    loading.value = true;
+// 验证码倒计时
+const codeText = ref('获取验证码')
+const codeDisabled = ref(false)
+let timer = null
+const sendCode = () => {
+  if (!form.email) {
+    ElMessage.warning('请先输入邮箱')
+    return
+  }
+  codeDisabled.value = true
+  let count = 60
+  codeText.value = `${count}s`
+
+  timer = setInterval(() => {
+    count--
+    if (count <= 0) {
+      clearInterval(timer)
+      codeDisabled.value = false
+      codeText.value = '获取验证码'
+    } else {
+      codeText.value = `${count}s`
+    }
+  }, 1000)
+  ElMessage.success('验证码已发送至邮箱')
+}
+
+//登录 访问后台
+const submitForm = () => {
+  // const valid = await formRef.value?.validate()
+  // if (!valid) return
+
+// const submitForm = async (formEl: any) => {
+//     const valid = await formRef.value?.validate();
+//     if (!valid) return
+
+//     loading.value = true;
     
-    //登录请求
-    const res = await login(form);  //单个登录信息
-    console.log(res,'登陆数据');
-    setTimeout(() => {
-        ElMessage.success('登录成功')
-        loading.value = false
+//     //登录请求
+//     const res = await login(form);  //单个登录信息
+//     setTimeout(() => {
+//         ElMessage.success('登录成功')
+//         loading.value = false
         router.push('/home')
-    }, 1200)
+//     }, 1200)
     
 };
+
+
+const forget = () => {
+  router.push('/forget')
+}
+
+//注册
+const register = () => {
+  router.push('/register')
+}
+
 </script>
 
 
@@ -173,15 +243,18 @@ const submitForm = async (formEl: any) => {
 
 .login-option {
   display: flex;
-  justify-content: space-between;
+  justify-content: flex-start;
   font-size: 13px;
   color: rgba(255, 255, 255, 0.7);
 }
-.forget {
+.login-option span {
+  margin-right: 12px;
+}
+.forget  {
   color: #3b82f6;
   cursor: pointer;
+  text-decoration:underline;
 }
-
 .login-btn {
   height: 48px;
   font-size: 16px;
@@ -204,5 +277,9 @@ const submitForm = async (formEl: any) => {
 }
 :deep(.el-checkbox__label) {
   color: rgba(255, 255, 255, 0.7);
+}
+.code-item {
+  display: flex;
+  gap: 30px;
 }
 </style>

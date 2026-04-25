@@ -2,9 +2,23 @@ import { createRouter,createWebHistory } from "vue-router";
 
 const routes = [
     {
-        path:'/',
+        path: '/',
+        redirect: '/login'
+    },
+    {
+        path:'/login',
         name:'Login',
         component:() => import('../view/Login.vue') //路由懒加载
+    },
+    {
+        path:'/forget',
+        name:'Forget',
+        component:() => import('../view/auth/Forget.vue') //路由懒加载
+    },
+    {
+        path:'/register',
+        name:'Register',
+        component:() => import('../view/auth/Register.vue') //路由懒加载
     },
     {
         path:'/home',
@@ -23,14 +37,14 @@ const router = createRouter({
     routes
 })
 
-//用户登录后 禁止返回登录页
+// //用户登录后 禁止返回登录页
 // router.beforeEach((to,from,next) => {
 
 //     const token = localStorage.getItem('token');
-//     // if(token && to.path === '/login')
-//     //     {
-//     //         return next('/')
-//     //     }
+//     if(token && to.path === '/login')
+//         {
+//             return next('/')
+//         }
 // })
 
 export default router

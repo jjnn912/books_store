@@ -1,24 +1,25 @@
 <template>
-  <div class="screen-wrapper">
-    <Header />
+    <div class="screen-wrapper">
+      <Header />
 
-    <div class="main-body">
-      <TotalPanel />
+      <div class="main-body">
+        <TotalPanel />
 
-      <div class="middle">
-        <ChinaMap />
-      </div>
+        <div class="middle">
+          <ChinaMap />
+        </div>
 
-      <div class="right-charts">
-        <BookCategory />
-        <ReadTrend />
-        <HotBookRank />
+        <div class="right-charts">
+          <BookCategory />
+          <ReadTrend />
+          <HotBookRank />
+        </div>
       </div>
     </div>
-  </div>
 </template>
 
 <script setup>
+// import ScreenFit from '../components/common/ScreenFit.vue';
 import Header from '../components/datavisual/Header.vue';
 import TotalPanel from '../components/datavisual/TotalPanel.vue';
 import ChinaMap from '../components/datavisual/ChinaMap.vue';
@@ -29,11 +30,13 @@ import HotBookRank from '../components/datavisual/HotBookRank.vue';
 
 <style scoped>
 .screen-wrapper {
-  width: 100vw;
-  height: 100vh;
+  width: 100%;
+  height: 100%;
   background: #071024;
-  color: #fff;
-  overflow: hidden;
+
+  /* width: 1920px;
+  height: 1080px; */
+
 }
 .main-body {
   display: flex;
@@ -50,4 +53,6 @@ import HotBookRank from '../components/datavisual/HotBookRank.vue';
   flex-direction: column;
   gap: 10px;
 }
+
+
 </style>

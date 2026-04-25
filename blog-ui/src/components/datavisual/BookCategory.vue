@@ -15,6 +15,7 @@ onMounted(() => {
     tooltip: { trigger: 'item' },
     series: [
       {
+        title:{ text: '图书类别', left: 'center', textStyle: { color: '#fff' } },
         type: 'pie',
         radius: ['40%', '70%'],
         data: [
