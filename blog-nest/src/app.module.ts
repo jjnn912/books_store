@@ -8,6 +8,8 @@ import { AuthModule } from './auth/auth.module';
 import { APP_GUARD } from '@nestjs/core';
 import { JwtAuthGuard } from './auth/guards/jwt-auth.guard';  
 
+import { RedisModule } from '@nestjs-modules/ioredis';
+
 @Module({
   imports: [
     TypeOrmModule.forRoot({
@@ -22,7 +24,11 @@ import { JwtAuthGuard } from './auth/guards/jwt-auth.guard';
       synchronize: true,
     }),
     UserModule,
-    AuthModule,
+    RedisModule.forRoot({
+      type: 'single',
+      url: 'redis://127.0.0.1:6379',
+    }),
+    AuthModule
   ],
   controllers: [AppController],
   providers: [{

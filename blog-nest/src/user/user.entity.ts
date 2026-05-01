@@ -8,7 +8,7 @@ export class User {
     @Column({ unique: true, comment: '用户名' })
     username: string;
 
-    @Column({ comment: '加密后的密码' })
+    @Column({ type:'varchar',length:255,nullable:false, comment: '加密后的密码' })
     password: string;
 
     @Column({ comment: '邮箱' })
