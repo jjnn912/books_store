@@ -38,9 +38,9 @@
         </el-form-item>
 
         <!-- 新密码 -->
-        <el-form-item label="新密码" prop="password">
+        <el-form-item label="新密码" prop="newPassword">
           <el-input
-            v-model="form.password"
+            v-model="form.newPassword"
             type="password"
             placeholder="6~18位新密码"
             show-password
@@ -48,9 +48,9 @@
         </el-form-item>
 
         <!-- 确认密码 -->
-        <el-form-item label="确认密码" prop="confirmPwd">
+        <el-form-item label="确认密码" prop="newAginPassword">
           <el-input
-            v-model="form.confirmPwd"
+            v-model="form.newAginPassword"
             type="password"
             placeholder="再次输入新密码"
             show-password
@@ -75,15 +75,16 @@
 import { ref, reactive, onUnmounted } from 'vue'
 import { ElMessage } from 'element-plus'
 import { useRouter } from 'vue-router'
+import {resetPassword} from '../../api/user'
 
 const router = useRouter()
 const formRef = ref(null)
 
 const form = reactive({
-  email: '',
-  code: '',
-  password: '',
-  confirmPwd: ''
+  email: 'lumei912@163.com',
+  code: '654633',
+  newPassword: '54645754',
+  newAginPassword: '54645754'
 })
 
 const rules = {
@@ -92,14 +93,14 @@ const rules = {
     { type: 'email', message: '邮箱格式不正确', trigger: 'blur' }
   ],
   code: [{ required: true, message: '请输入验证码', trigger: 'blur' }],
-  password: [
+  newPassword: [
     { required: true, message: '请输入新密码', trigger: 'blur' },
     { min: 6, max: 18, message: '长度在 6 到 18 位', trigger: 'blur' }
   ],
-  confirmPwd: [
+  newAginPassword: [
     { required: true, message: '请确认密码', trigger: 'blur' },
     {
-      validator: (_, value) => value === form.password,
+      validator: (_, value) => value === form.newPassword,
       message: '两次密码不一致',
       trigger: 'blur'
     }
@@ -139,10 +140,11 @@ const onSubmit = async () => {
   if (!valid) return
 
   // 调用重置接口
-  console.log('提交重置', form)
-
-  ElMessage.success('密码重置成功，请登录')
-  router.push('/login')
+  console.log(form,'9999999');
+  
+  const res = await resetPassword(form);
+  ElMessage.success(res.message)
+  // router.push('/login')
 }
 
 onUnmounted(() => clearInterval(timer))

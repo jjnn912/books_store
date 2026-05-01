@@ -7,3 +7,21 @@ export function login(data) {
         data
     })
 }
+
+// 发送邮箱验证码
+export function sendEmailCode(data) {
+    return request({
+        url: '/auth/sendemailcode',
+        method: 'post',
+        data
+    })
+}
+
+// 重置密码
+export function resetPassword(data) {
+    return request({
+        url: '/auth/resetpas',
+        method: 'post',
+        data
+    })
+}

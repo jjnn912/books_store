@@ -74,11 +74,11 @@
 
 
 <script setup lang="ts">
-import { reactive, ref } from 'vue'
+import { reactive, ref,computed } from 'vue'
 import { ElMessage } from 'element-plus'
 import { User, Lock } from '@element-plus/icons-vue'
 
-import {login} from '../api/user'
+import {login,sendEmailCode} from '../api/user'
 
 import {useRouter,useRoute} from 'vue-router'
 const router = useRouter();
@@ -89,9 +89,9 @@ const loading = ref(false)
 
 const form = reactive({
   username: '李四',
-  password: '123456',
-  email: '',
-  code: '',
+  password: '54645754',
+  email: 'lumei912@163.com',
+  code: '437289',
   // remember: false
 })
 
@@ -100,7 +100,7 @@ const rules = {
   password: [{ required: true, message: '请输入密码', trigger: 'blur' }],
   email: [
     { required: true, message: '请输入邮箱', trigger: 'blur' },
-    { type: 'email', message: '邮箱格式不正确', trigger: 'blur' }
+    { required: false,type: 'email', message: '邮箱格式不正确', trigger: 'blur' }
   ],
   code: [{ required: true, message: '请输入验证码', trigger: 'blur' }],
 }
@@ -110,15 +110,37 @@ const rules = {
 const codeText = ref('获取验证码')
 const codeDisabled = ref(false)
 let timer = null
-const sendCode = () => {
+const sendCode = async() => {
   if (!form.email) {
     ElMessage.warning('请先输入邮箱')
     return
   }
+  //邮箱校验
+  const isEmailValid = computed(() => {
+    return /^[\w.-]+@[\w.-]+\.\w+$/.test(form.email)
+  })
+  
+  if (codeDisabled.value || !isEmailValid.value){
+    ElMessage.warning('请正确输入邮箱')
+    return
+  } 
+  
+  
   codeDisabled.value = true
   let count = 60
   codeText.value = `${count}s`
-
+  
+  //调用发送验证码接口
+  
+  await sendEmailCode({email:form.email})
+  .then(res => {
+    ElMessage.success('请查看邮箱验证码')
+  })
+  .catch(err => {
+    ElMessage.error('发送邮箱验证码失败')
+  })
+  
+  //发送验证码
   timer = setInterval(() => {
     count--
     if (count <= 0) {
@@ -129,27 +151,24 @@ const sendCode = () => {
       codeText.value = `${count}s`
     }
   }, 1000)
-  ElMessage.success('验证码已发送至邮箱')
 }
 
 //登录 访问后台
-const submitForm = () => {
-  // const valid = await formRef.value?.validate()
-  // if (!valid) return
-
-// const submitForm = async (formEl: any) => {
-//     const valid = await formRef.value?.validate();
-//     if (!valid) return
-
-//     loading.value = true;
+const submitForm = async () => {
+  const valid = await formRef.value?.validate()
+  if (!valid) return
+    loading.value = true;
     
-//     //登录请求
-//     const res = await login(form);  //单个登录信息
-//     setTimeout(() => {
-//         ElMessage.success('登录成功')
-//         loading.value = false
+    //登录请求
+    const res = await login(form);  //单个登录信息
+    console.log(res,'登录信息');
+    
+    
+    setTimeout(() => {
+        ElMessage.success('登录成功')
+        loading.value = false
         router.push('/home')
-//     }, 1200)
+    }, 1200)
     
 };
 
@@ -162,6 +181,7 @@ const forget = () => {
 const register = () => {
   router.push('/register')
 }
+
 
 </script>
 
