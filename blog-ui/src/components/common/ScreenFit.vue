@@ -82,7 +82,7 @@ onUnmounted(() => {
   display: flex;
   justify-content: center;
   align-items: center;
-  background: #f5f7fa;
+  background: #071024;
 }
 .screen-content {
   position: relative;

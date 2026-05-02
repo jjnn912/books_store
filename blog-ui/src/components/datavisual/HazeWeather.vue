@@ -11,7 +11,7 @@ const chartRef = ref(null);
 onMounted(() => {
   const myChart = echarts.init(chartRef.value);
   myChart.setOption({
-    title: { text: '活跃度趋势', left: 'center', textStyle: { color: '#fff' } },
+    title: { text: '浙江省月平均雾霾指数', textStyle: { color: '#fff' } },
     backgroundColor: 'transparent',
     xAxis: {
       type: 'category',

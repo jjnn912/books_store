@@ -3,16 +3,19 @@
       <Header />
 
       <div class="main-body">
-        <TotalPanel />
+        <div class="left-charts">
+          <TemperatureCVue />
+          <SignRain />
+        </div>
 
         <div class="middle">
           <ChinaMap />
         </div>
 
         <div class="right-charts">
-          <BookCategory />
-          <ReadTrend />
-          <HotBookRank />
+          <AreaRain />
+          <HazeWeather />
+          <HotAreaRank />
         </div>
       </div>
     </div>
@@ -21,11 +24,15 @@
 <script setup>
 // import ScreenFit from '../components/common/ScreenFit.vue';
 import Header from '../components/datavisual/Header.vue';
-import TotalPanel from '../components/datavisual/TotalPanel.vue';
+import SignRain from '../components/datavisual/SignRain.vue';
 import ChinaMap from '../components/datavisual/ChinaMap.vue';
-import BookCategory from '../components/datavisual/BookCategory.vue';
-import ReadTrend from '../components/datavisual/ReadTrend.vue';
-import HotBookRank from '../components/datavisual/HotBookRank.vue';
+import AreaRain from '../components/datavisual/AreaRain.vue';
+import HazeWeather from '../components/datavisual/HazeWeather.vue';
+import HotAreaRank from '../components/datavisual/HotAreaRank.vue';
+import TemperatureCVue from '../components/datavisual/TemperatureC.vue';
+
+
+import { onMounted } from 'vue'
 </script>
 
 <style scoped>
@@ -42,10 +49,16 @@ import HotBookRank from '../components/datavisual/HotBookRank.vue';
   display: flex;
   padding: 10px;
   gap: 10px;
-  height: calc(100% - 70px);
 }
 .middle {
   flex: 1;
+}
+.left-charts {
+  width: 380px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  justify-content: space-evenly;
 }
 .right-charts {
   width: 380px;

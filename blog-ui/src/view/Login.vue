@@ -6,7 +6,7 @@
 
         <div class="login-card">
         <div class="login-header">
-            <h2>博客系统</h2>
+            <h2>气象系统</h2>
         </div>
 
         <el-form ref="formRef" :model="form" :rules="rules" class="login-form">
@@ -155,22 +155,24 @@ const sendCode = async() => {
 
 //登录 访问后台
 const submitForm = async () => {
-  const valid = await formRef.value?.validate()
-  if (!valid) return
-    loading.value = true;
+  router.push('/home');
+  // const valid = await formRef.value?.validate()
+  // if (!valid) return
+  //   loading.value = true;
     
-    //登录请求
-    const res = await login(form);  //单个登录信息
-    console.log(res,'登录信息');
+  //   //登录请求
+  //   const res = await login(form);  //单个登录信息
+  //   console.log(res,'登录信息');
     
     
-    setTimeout(() => {
-        ElMessage.success('登录成功')
-        loading.value = false
-        router.push('/home')
-    }, 1200)
+  //   setTimeout(() => {
+  //       ElMessage.success('登录成功')
+  //       loading.value = false
+  //       router.push('/home')
+  //   }, 1200)
     
 };
+
 
 
 const forget = () => {
